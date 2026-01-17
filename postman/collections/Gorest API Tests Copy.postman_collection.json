@@ -1,0 +1,209 @@
+{
+  "info": {
+    "_postman_id": "4d5feafa-0e1f-4c40-8e9d-081c2ce86f7f",
+    "name": "Gorest API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "956ed5aa-4951-46a8-9d64-d57614f35577",
+            "exec": [
+              "if (pm.response.code === 201) {\r",
+              "    // Парсим ответ от сервера\r",
+              "    const responseData = pm.response.json();\r",
+              "    pm.collectionVariables.set(\"userId\", responseData.id);\r",
+              "    \r",
+              "\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "6e830fa0-fea3-499e-8a4c-1fdf4b927f31",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "ba689fef-e463-45ba-854e-ea24371ad841",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John\",\r\n    \"email\": \"John@mymail.com\",\r\n    \"gender\": \"male\",\r\n    \"status\": \"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User by ID",
+      "id": "b2d68163-3fcc-4981-9f8a-ca87f8251f48",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User by ID",
+      "id": "626d5d7c-356c-425c-9b23-494c466158d4",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Aleksei\",\r\n    \"email\": \"Aleksei@example.com\",\r\n    \"status\": \"inactive\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "A",
+              "value": null,
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User by ID",
+      "id": "d7d8ba48-2fde-4361-84eb-3f9c5aa7de85",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "id": "f6c51600-063e-41b1-88b2-b94ba91f785b",
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "id": "94453629-9f51-468d-9aac-bbdfa211488c",
+      "key": "Token",
+      "value": ""
+    },
+    {
+      "id": "eb8a0c7b-f7b8-4fee-abe8-0c63cb68102e",
+      "key": "Url",
+      "value": ""
+    }
+  ]
+}
