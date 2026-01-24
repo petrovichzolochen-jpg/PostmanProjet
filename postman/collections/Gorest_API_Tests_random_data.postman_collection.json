@@ -1,0 +1,209 @@
+{
+  "info": {
+    "_postman_id": "6a5c7bbe-1058-4d51-9d7e-f13ad7f4d2f0",
+    "name": "Gorest API Tests random data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "id": "956ed5aa-4951-46a8-9d64-d57614f35577",
+            "exec": [
+              "if (pm.response.code === 201) {\r",
+              "    // Парсим ответ от сервера\r",
+              "    const responseData = pm.response.json();\r",
+              "    pm.collectionVariables.set(\"userId\", responseData.id);\r",
+              "    \r",
+              "\r",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "id": "6e830fa0-fea3-499e-8a4c-1fdf4b927f31",
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "id": "5546e39a-39e0-4edb-ba73-0107d9055292",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"{{$randomFirstName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"gender\": \"male\",\r\n    \"status\": \"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User by ID",
+      "id": "a310bfd7-0b0a-43bc-a292-12d594015bde",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User by ID",
+      "id": "f8623a73-ecf8-41e2-8436-f4d877e57626",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Aleksei\",\r\n    \"email\": \"Aleksei@example.com\",\r\n    \"status\": \"inactive\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ],
+          "query": [
+            {
+              "key": "A",
+              "value": null,
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User by ID",
+      "id": "d73441db-72f2-4d1b-8f4b-6e9d5e672b00",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{Token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Url}}/users/{{userId}}",
+          "host": [
+            "{{Url}}"
+          ],
+          "path": [
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "id": "8c620e5d-b610-4190-9f29-6bc3a32b563c",
+      "key": "userId",
+      "value": 8335267
+    },
+    {
+      "id": "1d03eaf8-fddf-4e87-8415-97562c929d83",
+      "key": "Token",
+      "value": "55119e328325d6998eb7a9b143aa24a009c64f5a4b6fc38f3adc1cc303b43e73"
+    },
+    {
+      "id": "e1fb5b87-76de-48db-ae61-1252fb96a4b9",
+      "key": "Url",
+      "value": "https://gorest.co.in/public/v2"
+    }
+  ]
+}

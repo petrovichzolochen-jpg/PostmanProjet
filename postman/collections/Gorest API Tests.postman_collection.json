@@ -191,19 +191,19 @@
   ],
   "variable": [
     {
-      "id": "f6c51600-063e-41b1-88b2-b94ba91f785b",
+      "id": "8ce4b514-7dec-46a0-bde4-d5bca152f5ac",
       "key": "userId",
-      "value": ""
+      "value": 8335267
     },
     {
-      "id": "94453629-9f51-468d-9aac-bbdfa211488c",
+      "id": "7f15d05f-54b3-4f2d-b740-c5117dc42613",
       "key": "Token",
-      "value": ""
+      "value": "55119e328325d6998eb7a9b143aa24a009c64f5a4b6fc38f3adc1cc303b43e73"
     },
     {
-      "id": "eb8a0c7b-f7b8-4fee-abe8-0c63cb68102e",
+      "id": "001653af-4d01-491c-b004-fd0243f799f8",
       "key": "Url",
-      "value": ""
+      "value": "https://gorest.co.in/public/v2"
     }
   ]
 }
